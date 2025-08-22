@@ -33,7 +33,6 @@ topology:
         -c '  bgp router-id 10.0.0.1'
         -c '  neighbor CILIUM peer-group'
         -c '  neighbor CILIUM remote-as external'
-        -c '  neighbor CILIUM password cilium123'
         -c '  neighbor 10.0.1.2 peer-group CILIUM'
         -c '  neighbor 10.0.2.2 peer-group CILIUM'
         -c '  neighbor CILIUM ebgp-multihop 2'

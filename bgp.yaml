@@ -21,7 +21,8 @@ spec:
   bgpInstances:
   - name: "65001"
     localASN: 65001
-    localPort: 179
+    # authSecretRef 는 orbstack에서는 사용 불가능합니다. 
+    # localPort: 179
     peers:
     - name: "65000"
       peerASN: 65000
@@ -34,7 +35,6 @@ kind: CiliumBGPPeerConfig
 metadata:
   name: cilium-peer
 spec:
-  authSecretRef: bgp-auth-secret
   ebgpMultihop: 2
   gracefulRestart:
     enabled: true
