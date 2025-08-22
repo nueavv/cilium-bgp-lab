@@ -20,8 +20,6 @@ deploy: ## Create kind cluster and deploy cilium with BGP setup
 	sudo containerlab -t topo.yaml deploy
 	@echo "[INFO] Removing taints from control-plane node..."
 	kubectl taint nodes $(KIND_CLUSTER_NAME)-control-plane node-role.kubernetes.io/control-plane:NoSchedule- || true
-	@echo "[INFO] Creating BGP auth secret..."
-	kubectl -n kube-system create secret generic --type=string bgp-auth-secret --from-literal=password=cilium123 --dry-run=client -o yaml | kubectl apply -f -
 	@echo "[INFO] Installing cilium (version=$(VERSION))..."
 	if [ "$(VERSION)" = "local" ]; then \
 		$(MAKE) -C $(ROOT_DIR) kind-image KIND_CLUSTER_NAME=$(KIND_CLUSTER_NAME); \
